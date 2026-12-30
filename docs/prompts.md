@@ -16,3 +16,5 @@ Add each prompt here with its phase.
 ### Phase 1: API
 
 1. > /opsx:apply add-calculation-api
+2. > Finish checking phase 1: run the race detector, with Docker if there is no C compiler, fix any problem it finds with a test, and add the local check results to the pull request description. Do not archive before CI is green.
+3. > Archive add-calculation-api from a new branch, fix the links to the old change folder, mark phase 1 as done and phase 2 as ready in roadmap.md, and open a pull request to develop. I approved the Docker spec.
