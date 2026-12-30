@@ -1,6 +1,6 @@
 # API
 
-The contract is the [calculation-api spec](../openspec/changes/add-calculation-api/specs/calculation-api/spec.md). This page shows how to use it. The examples assume the server runs on port 8080 (see the [README](../README.md#run-it)).
+The contract is the [calculation-api spec](../openspec/specs/calculation-api/spec.md). This page shows how to use it. The examples assume the server runs on port 8080 (see the [README](../README.md#run-it)).
 
 ## Run an operation
 

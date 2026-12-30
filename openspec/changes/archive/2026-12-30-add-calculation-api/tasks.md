@@ -15,7 +15,7 @@
 
 ## 3. Continuous integration
 
-- [ ] 3.1 Create `.github/workflows/ci.yml` with a backend job that runs `gofmt -l`, `go vet` and `go test -race -coverprofile`, uploads the coverage report, and passes on the pull request
+- [x] 3.1 Create `.github/workflows/ci.yml` with a backend job that runs `gofmt -l`, `go vet` and `go test -race -coverprofile`, uploads the coverage report, and passes on the pull request
 - [x] 3.2 Add the backend commands to `README.md` and verify they work from a fresh clone
 
 ## Workflow follow-up
