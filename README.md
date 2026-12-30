@@ -2,11 +2,29 @@
 
 A calculator with a React (TypeScript) frontend and a Go REST API, built as a technical assessment. It adds, subtracts, multiplies, divides, raises to a power, takes square roots and computes percentages.
 
-**Status:** specified, not built yet. [roadmap.md](roadmap.md) has the phases.
+**Status:** the API works; the frontend and the Docker image are specified, not built yet. [roadmap.md](roadmap.md) has the phases.
 
 ## Run it
 
-Each phase adds its commands here: backend, frontend, then Docker.
+### Backend
+
+Needs Go 1.26 or later. This starts the API on port 8080; set `PORT` to use another one.
+
+```bash
+cd backend
+go run ./cmd/server
+```
+
+Run the tests with coverage, from `backend/`:
+
+```bash
+go vet ./...
+go test -cover ./...
+```
+
+CI also runs them with the race detector, which needs a C compiler, and attaches an HTML coverage report to each run.
+
+The frontend and Docker phases add their commands here.
 
 ## API
 

@@ -1,0 +1,2 @@
+# gofmt reports files with CRLF line endings, which Git creates on Windows.
+*.go text eol=lf
