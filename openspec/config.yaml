@@ -1,0 +1,30 @@
+schema: spec-driven
+
+context: |
+  Language: English
+  All artifacts must be written in English.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  Project: a calculator with a React (TypeScript) frontend and a Go REST API,
+  built as a technical assessment. Assumptions about the brief: README.md.
+  Phases, order and status: roadmap.md. Reasons for each choice: docs/decisions.md.
+  Correctness, clarity and maintainability come before extra features.
+skillsScope: project
+
+rules:
+  proposal:
+    - State what is out of scope
+    - Link docs/decisions.md when the change depends on a decision there
+  design:
+    - Do not repeat the reasoning in docs/decisions.md; add an entry there only for a choice a reviewer would question
+  tasks:
+    - Put unit tests in the same group as the code they cover
+
+operations:
+  apply:
+    guidance:
+      - Do not start while roadmap.md shows the phase as waiting for review
+      - Work on the feature branch named in roadmap.md
+  archive:
+    guidance:
+      - Update the phase status and the change link in roadmap.md

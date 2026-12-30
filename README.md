@@ -1,0 +1,52 @@
+# Full-stack calculator
+
+A calculator with a React (TypeScript) frontend and a Go REST API, built as a technical assessment. It adds, subtracts, multiplies, divides, raises to a power, takes square roots and computes percentages.
+
+**Status:** specified, not built yet. [roadmap.md](roadmap.md) has the phases.
+
+## Run it
+
+Each phase adds its commands here: backend, frontend, then Docker.
+
+## API
+
+One endpoint runs all seven operations:
+
+```bash
+curl -X POST http://localhost:8080/api/v1/calculate \
+  -H 'Content-Type: application/json' \
+  -d '{"operation":"percentage","operands":[10,200]}'
+```
+
+```json
+{"operation":"percentage","operands":[10,200],"result":20}
+```
+
+[docs/api.md](docs/api.md) has an example of each operation and every error code.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  user[Browser] -->|page and /api| server[Go server]
+  subgraph container[One container, port 8080]
+    server --> http[httpapi: JSON, validation, status codes]
+    server --> files[Built React files]
+    http --> calc[calculator: seven operations]
+  end
+```
+
+The arithmetic lives in its own Go package, with no knowledge of HTTP, so it can be tested without a server. The frontend checks that numbers are well formed and the backend validates everything again, because anyone can call it directly.
+
+## Assumptions
+
+- Percentage is not defined in the brief. Here it means X percent of Y: 10 and 200 give 20.
+- Operations run from left to right, so `2 + 3 × 4` gives 20, as on a basic pocket calculator.
+- The brief lists the Dockerfile both as a requirement and as optional. It is treated as required.
+- History, themes and expression parsing are out of scope, because the brief puts correctness and clarity ahead of extra features.
+
+[docs/decisions.md](docs/decisions.md) explains the main design decisions and the alternatives.
+
+## How it was built
+
+An AI assistant wrote code from specifications reviewed beforehand, using [OpenSpec](https://github.com/Fission-AI/OpenSpec). The specs are in [openspec/](openspec/) and the prompts in [docs/prompts.md](docs/prompts.md). A calculator does not need this much process; it is here to show how the work was directed and checked.
