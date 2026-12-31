@@ -8,7 +8,7 @@
 
 - [x] 2.1 Write the `Dockerfile` and `.dockerignore` and verify the container serves the page and all seven operations
 - [x] 2.2 Add the unprivileged user and health check, and verify the user ID, the `healthy` status and exit code 0 on `docker stop`
-- [ ] 2.3 Add the Docker commands to `README.md` and verify them from a fresh clone
+- [x] 2.3 Add the Docker commands to `README.md` and verify them from a fresh clone
 
 ## 3. Continuous integration
 
