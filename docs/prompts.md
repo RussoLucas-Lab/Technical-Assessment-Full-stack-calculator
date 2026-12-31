@@ -21,9 +21,10 @@ Add each prompt here with its phase.
 
 ### Phase 2: UI
 
-1. > The merge of develop into main was a mistake. Leave main as it is. From now on every feature pull request targets develop, and main only receives release/1.0.0.
+1. > The merge of develop into main was my mistake, I misread the branch name. Leave main as it is. From now on every feature pull request targets develop, and main only receives release/1.0.0.
 2. > Yes, create feature/calculator-ui from the updated develop and implement add-calculator-ui.
 
 ### Phase 3: Docker
 
 1. > /opsx:apply add-docker-image
+2. > I fixed it, archive.
