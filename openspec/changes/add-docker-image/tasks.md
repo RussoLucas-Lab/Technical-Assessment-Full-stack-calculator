@@ -2,7 +2,7 @@
 
 ## 1. Static files
 
-- [ ] 1.1 Serve `STATIC_DIR` from the Go server and verify tests cover the index page, an asset, a missing asset, an unknown `/api/` path and an unset `STATIC_DIR`
+- [x] 1.1 Serve `STATIC_DIR` from the Go server and verify tests cover the index page, an asset, a missing asset, an unknown `/api/` path and an unset `STATIC_DIR`
 
 ## 2. Image
 
