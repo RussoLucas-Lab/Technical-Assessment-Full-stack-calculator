@@ -1,0 +1,11 @@
+# Only the sources of both layers are needed to build.
+*
+!backend
+!frontend
+**/node_modules
+**/dist
+**/coverage
+**/coverage.out
+**/coverage.html
+**/.env*
+backend/bin
