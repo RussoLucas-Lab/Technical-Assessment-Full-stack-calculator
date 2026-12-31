@@ -12,7 +12,7 @@
 
 ## 3. Continuous integration
 
-- [ ] 3.1 Add a job that builds the image, starts it and requests the page and one calculation, and verify it passes on the pull request
+- [x] 3.1 Add a job that builds the image, starts it and requests the page and one calculation, and verify it passes on the pull request
 
 ## Workflow follow-up
 
