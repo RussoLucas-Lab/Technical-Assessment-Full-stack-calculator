@@ -2,7 +2,7 @@
 
 A calculator with a React (TypeScript) frontend and a Go REST API, built as a technical assessment. It adds, subtracts, multiplies, divides, raises to a power, takes square roots and computes percentages.
 
-**Status:** the API works; the frontend and the Docker image are specified, not built yet. [roadmap.md](roadmap.md) has the phases.
+**Status:** the API and the frontend work; the Docker image is specified, not built yet. [roadmap.md](roadmap.md) has the phases.
 
 ## Run it
 
@@ -24,7 +24,28 @@ go test -cover ./...
 
 CI also runs them with the race detector, which needs a C compiler, and attaches an HTML coverage report to each run.
 
-The frontend and Docker phases add their commands here.
+### Frontend
+
+Needs Node.js 22.22.2 or later in the 22 line, or 24.15 or later. Start the backend first, on port 8080, because every result comes from the API. Then open the address that Vite prints:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Run the checks from `frontend/`:
+
+```bash
+npm run lint
+npm run typecheck
+npm run coverage
+npm run build
+```
+
+The keyboard works too: digits, `.`, `+`, `-`, `*`, `/`, `^` and `%`, Enter or `=` for the result, Backspace to delete a digit and Escape to clear.
+
+The Docker phase adds its commands here.
 
 ## API
 
