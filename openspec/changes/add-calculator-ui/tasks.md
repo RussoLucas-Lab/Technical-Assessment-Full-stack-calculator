@@ -19,7 +19,7 @@
 
 ## 4. Continuous integration
 
-- [ ] 4.1 Add a frontend job that runs lint, type check, tests with coverage and build, uploads the coverage report, and passes on the pull request
+- [x] 4.1 Add a frontend job that runs lint, type check, tests with coverage and build, uploads the coverage report, and passes on the pull request
 - [ ] 4.2 Add the frontend commands to `README.md` and verify they work from a fresh clone
 
 ## Workflow follow-up
