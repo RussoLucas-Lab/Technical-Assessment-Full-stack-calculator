@@ -4,6 +4,10 @@ A calculator with a React (TypeScript) frontend and a Go REST API, built as a te
 
 **Status:** version 1.0.0. The seven operations work in the API, in the web page and in the Docker image.
 
+**Live demo:** https://technical-assessment-full-stack.onrender.com/. It runs on a free hosting plan that stops the server when idle, so the first request can take up to a minute.
+
+<img src="docs/images/calculator.png" alt="The calculator showing 5 × 8 = 40" width="600">
+
 ## Setup
 
 ```bash
