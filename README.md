@@ -2,13 +2,24 @@
 
 A calculator with a React (TypeScript) frontend and a Go REST API, built as a technical assessment. It adds, subtracts, multiplies, divides, raises to a power, takes square roots and computes percentages.
 
-**Status:** the API and the frontend work; the Docker image is specified, not built yet. [roadmap.md](roadmap.md) has the phases.
+**Status:** the API, the frontend and the Docker image work; version 1.0.0 is not released yet. [roadmap.md](roadmap.md) has the phases.
 
 ## Run it
 
+### Docker
+
+Needs only Docker. From the root of the repository:
+
+```bash
+docker build -t calculator .
+docker run --rm -p 8080:8080 calculator
+```
+
+Then open http://localhost:8080. The page and the API share that port. To use another one, change the first number, as in `-p 3000:8080`. Press Ctrl+C to stop.
+
 ### Backend
 
-Needs Go 1.26 or later. This starts the API on port 8080; set `PORT` to use another one.
+Needs Go 1.26 or later. This starts the API on port 8080; set `PORT` to use another one. With `STATIC_DIR` set to a built frontend, such as `../frontend/dist`, the server also serves the page.
 
 ```bash
 cd backend
@@ -44,8 +55,6 @@ npm run build
 ```
 
 The keyboard works too: digits, `.`, `+`, `-`, `*`, `/`, `^` and `%`, Enter or `=` for the result, Backspace to delete a digit and Escape to clear.
-
-The Docker phase adds its commands here.
 
 ## API
 
