@@ -14,5 +14,5 @@ The phases of the project, their results and their OpenSpec changes.
 
 - [x] README: setup, how to run each layer and the container, API examples, coverage of both layers
 - [x] Setup steps work from a fresh clone
-- [ ] `docs/prompts.md` is complete and has no private information
+- [x] `docs/prompts.md` is complete and has no private information
 - [x] All changes are archived

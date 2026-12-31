@@ -4,7 +4,7 @@ The assessment asks for the prompts used in the work. The assistant is Claude Co
 
 ## Phase 0: Planning (Claude Code website)
 
-1. > I have to solve the technical assessment (attached). We are going to work with Spec Driven Development using OpenSpec. Let's talk and organize the project before Claude Code works. I want the decisions and their reasons documented, and a roadmap.md for the agent to follow.
+1. > I have to solve the technical assessment (attached whole proyect description). We are going to work with Spec Driven Development using OpenSpec. Let's talk and organize the project before Claude Code works. I want the decisions and their reasons documented, and a roadmap.md for the agent to follow.
 2. > Go is what the reviewers prefer, so we use that. 
 3. > I accept the UI specification. I added a design.md inspired by Apple, so we can build a clean interface.
 4. > I approve the UI design, I would like more contrast between the background and the calculator.
