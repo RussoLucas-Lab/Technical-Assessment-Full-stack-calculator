@@ -1,0 +1,176 @@
+:root {
+  --page: #d2d2d7;
+  --panel: #ffffff;
+  --key: #ebebed;
+  --key-active: #dcdce0;
+  --text: #1d1d1f;
+  --text-muted: #6e6e73;
+  --operation: #0066cc;
+  --accent: #0071e3;
+  --accent-active: #0062c4;
+  --error: #b64400;
+
+  --panel-radius: 28px;
+  --panel-padding: 24px;
+  --key-height: 72px;
+  --key-gap: 12px;
+  --number-size: 56px;
+
+  font-family: system-ui, sans-serif;
+  color: var(--text);
+  background: var(--page);
+}
+
+/* Phones, and windows too short for the full-size keys. */
+@media (max-width: 480px), (max-height: 760px) {
+  :root {
+    --panel-padding: 16px;
+    --key-height: 56px;
+    --key-gap: 8px;
+    --number-size: 48px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+p {
+  margin: 0;
+}
+
+#root {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 12px;
+}
+
+.calculator {
+  width: 100%;
+  max-width: 400px;
+  padding: var(--panel-padding);
+  border-radius: var(--panel-radius);
+  background: var(--panel);
+}
+
+.display {
+  container-type: inline-size;
+  text-align: right;
+}
+
+.expression {
+  min-height: 24px;
+  font-size: 17px;
+  line-height: 24px;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.number {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: calc(var(--number-size) * 1.1);
+  /* A digit is about 0.6em wide, so long numbers shrink to one line. */
+  font-size: clamp(18px, calc(100cqw / (var(--characters) * 0.62)), var(--number-size));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.notice {
+  min-height: 44px;
+  padding-block: 2px;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.error {
+  display: flex;
+  gap: 8px;
+  color: var(--error);
+  text-align: left;
+}
+
+.error svg {
+  flex: none;
+}
+
+/* Fast answers should not flash a message. */
+.working {
+  color: var(--text-muted);
+  animation: appear 0s 200ms both;
+}
+
+@keyframes appear {
+  from {
+    visibility: hidden;
+  }
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--key-gap);
+}
+
+.key {
+  height: var(--key-height);
+  min-width: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--key);
+  color: var(--text);
+  font: inherit;
+  font-size: 24px;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.key:active {
+  background: var(--key-active);
+}
+
+.key:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.key-operation {
+  color: var(--operation);
+}
+
+.key-equals,
+.key[aria-pressed='true'] {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.key-equals:active,
+.key[aria-pressed='true']:active {
+  background: var(--accent-active);
+}
+
+.key-wide {
+  grid-column: span 2;
+}
+
+.key[aria-disabled='true'] {
+  cursor: progress;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

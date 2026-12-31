@@ -28,4 +28,5 @@ A multi-stage build puts the Go server and the built frontend in one image on po
 
 Flat, light and Apple-inspired: a white panel on a gray page, with blue for operations. Where the reference design had low contrast or small targets, accessibility decided: text has a contrast of at least 4.5:1, touch targets are at least 44 px, and errors use an icon and text as well as color. The values are in the UI change's design.
 
-Check @docs/DESING.md for more details
+The visual reference is [DESIGN.md](DESIGN.md).
+
