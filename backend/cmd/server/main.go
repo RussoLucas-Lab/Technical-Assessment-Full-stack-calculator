@@ -1,4 +1,5 @@
-// Command server runs the calculator API.
+// Command server runs the calculator API and, when STATIC_DIR is set, serves
+// the built frontend.
 package main
 
 import (
@@ -27,8 +28,13 @@ func main() {
 		slog.Error("listen", "error", err)
 		os.Exit(1)
 	}
+	handler, err := withStatic(httpapi.NewHandler(), os.Getenv("STATIC_DIR"))
+	if err != nil {
+		slog.Error("configure", "error", err)
+		os.Exit(1)
+	}
 	slog.Info("server started", "address", listener.Addr().String())
-	if err := serve(ctx, listener, httpapi.NewHandler()); err != nil {
+	if err := serve(ctx, listener, handler); err != nil {
 		slog.Error("server stopped", "error", err)
 		os.Exit(1)
 	}

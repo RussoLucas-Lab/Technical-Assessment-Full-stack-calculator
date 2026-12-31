@@ -59,3 +59,24 @@ jobs:
         with:
           name: frontend-coverage
           path: frontend/coverage
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t calculator .
+      - run: docker run -d --name calculator -p 8080:8080 calculator
+      - name: Wait until the container is healthy
+        run: timeout 30 sh -c 'until [ "$(docker inspect -f "{{.State.Health.Status}}" calculator)" = healthy ]; do sleep 1; done'
+      - name: Request the page
+        run: curl --fail --silent http://localhost:8080/ | grep '<title>Calculator</title>'
+      - name: Request one calculation
+        run: |
+          response=$(curl --fail --silent -H 'Content-Type: application/json' \
+            -d '{"operation":"add","operands":[2,3]}' http://localhost:8080/api/v1/calculate)
+          echo "$response"
+          echo "$response" | grep '"result":5}'
+      - name: Show the server log
+        if: failure()
+        run: docker logs calculator
